@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokeVerse Union</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0c12;
+  color: #f4f4f8;
+  font-family: Arial, sans-serif;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 245px;
+  background: #11131d;
+  padding: 25px 16px;
+  border-right: 1px solid #292b39;
+}
+.brand { font-size: 21px; font-weight: bold; color: #a78bfa; margin-bottom: 35px; }
+.nav {
+  display: block; width: 100%; padding: 13px;
+  margin: 5px 0; border: 0; border-radius: 9px;
+  color: #aeb0c0; background: transparent;
+  text-align: left; cursor: pointer; font-size: 14px;
+}
+.nav.active, .nav:hover { background: #29213f; color: white; }
+main { flex: 1; padding: 32px; min-width: 0; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+h1 { font-size: 27px; margin: 0; }
+.muted { color:#9295a8; font-size:14px; margin-top:9px; }
+.status { color:#72e6ae; background:#173327; padding:9px 13px; border-radius:20px; font-size:12px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:16px; margin-top:30px; }
+.card, .panel { background:#141622; border:1px solid #292b39; border-radius:13px; padding:21px; }
+.card small { color:#9295a8; }
+.number { font-size:29px; font-weight:bold; margin-top:15px; }
+.panel { margin-top:22px; }
+.panel h2 { font-size:17px; margin-top:0; }
+.activity { padding:14px 0; border-bottom:1px solid #292b39; color:#b9bbca; font-size:14px; }
+button.action {
+  background:#8060df; color:white; border:0; padding:11px 17px;
+  border-radius:8px; cursor:pointer; margin-top:12px;
+}
+button.action:hover { background:#9879f2; }
+.section { display:none; }
+.section.active { display:block; }
+@media(max-width:700px) {
+  .layout { display:block; }
+  .sidebar { width:100%; }
+  main { padding:20px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">✦ PokeVerse Union</div>
+  <button class="nav active" onclick="show('overview',this)">◈ Overview</button>
+  <button class="nav" onclick="show('newlisting',this)">＋ New Listing</button>
+  <button class="nav" onclick="show('listings',this)">▤ Listings</button>
+  <button class="nav" onclick="show('boosting',this)">⚡ Boosting</button>
+  <button class="nav" onclick="show('stardust',this)">✧ Stardust</button>
+  <button class="nav" onclick="show('autochat',this)">◉ Auto-Chat</button>
+  <button class="nav" onclick="show('discord',this)">◈ Discord</button>
+  <button class="nav" onclick="show('settings',this)">⚙ General Settings</button>
+  <button class="nav" onclick="show('referral',this)">♧ Referral</button>
+  <button class="nav" onclick="show('console',this)">⌘ Console</button>
+</aside>
+
+<main>
+<div class="top">
+  <div>
+    <h1 id="heading">Overview</h1>
+    <div class="muted">Welcome to your PokeVerse Union workspace.</div>
+  </div>
+  <span class="status">● Dashboard ready</span>
+</div>
+
+<section id="overview" class="section active">
+  <div class="cards">
+    <div class="card"><small>Active Listings</small><div class="number">0</div></div>
+    <div class="card"><small>Pending Orders</small><div class="number">0</div></div>
+    <div class="card"><small>Total Sales</small><div class="number">₹0</div></div>
+    <div class="card"><small>Bot Status</small><div class="number" style="font-size:19px">Stopped</div></div>
+  </div>
+  <div class="panel">
+    <h2>Recent Activity</h2>
+    <div class="activity">PokeVerse Union dashboard initialized.</div>
+    <div class="activity">No marketplace integrations connected.</div>
+  </div>
+</section>
+
+<section id="newlisting" class="section">
+  <div class="panel">
+    <h2>Create New Listing</h2>
+    <p class="muted">Listing form preview</p>
+    <input placeholder="Listing title" style="padding:12px;width:100%;margin:8px 0">
+    <input placeholder="Price" type="number" style="padding:12px;width:100%;margin:8px 0">
+    <button class="action" onclick="alert('Listing form preview only. Integration not connected.')">Save Draft</button>
+  </div>
+</section>
+
+<section id="listings" class="section">
+  <div class="panel"><h2>Your Listings</h2><p class="muted">No listings added yet.</p></div>
+</section>
+<section id="boosting" class="section"><div class="panel"><h2>Boosting</h2><p class="muted">Boosting management workspace.</p></div></section>
+<section id="stardust" class="section"><div class="panel"><h2>Stardust Management</h2><p class="muted">Stardust services workspace.</p></div></section>
+<section id="autochat" class="section"><div class="panel"><h2>Auto-Chat</h2><p class="muted">Message templates and settings.</p></div></section>
+<section id="discord" class="section"><div class="panel"><h2>Discord Integration</h2><p class="muted">Discord configuration workspace.</p></div></section>
+<section id="settings" class="section"><div class="panel"><h2>General Settings</h2><p class="muted">Configure your listing defaults and preferences.</p></div></section>
+<section id="referral" class="section"><div class="panel"><h2>Referral & Affiliates</h2><p class="muted">Manage your referral information.</p></div></section>
+<section id="console" class="section"><div class="panel"><h2>Activity Console</h2><p class="muted">System initialized. Waiting for activity.</p></div></section>
+</main>
+</div>
+<script>
+function show(id,button) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById('heading').textContent=button.textContent.trim();
+}
+</script>
+</body>
+</html>
