@@ -1,15 +1,15 @@
 
 (() => {
-  function getText(element) {
-    return (element?.innerText || "").trim();
+  function pageText() {
+    return document.body?.innerText || "";
   }
 
-  function findStardustCategory(text) {
-    const lines = text.split("\n").map(x => x.trim()).filter(Boolean);
-
-    return lines.find(line =>
-      /^(?:pokemon\s*go\s*(?:-|–|—|\()\s*stardust(?:\s*\))?|stardust(?:\s*[-(].*)?)$/i.test(line)
-    ) || "";
+  function findCategory(text) {
+    return text.split("\n")
+      .map(line => line.trim())
+      .find(line =>
+        /^pokemon\s*go\s*[-–—]\s*stardust(?:\s+farming)?$/i.test(line)
+      ) || "";
   }
 
   function getPlatform(text) {
@@ -18,105 +18,66 @@
     return "Not detected";
   }
 
-  function getDescription(text) {
-    const match = text.match(
-      /Request description\s*([\s\S]*?)(?:\nChat\b|\nCreate offer\b|\nOffers live feed\b)/i
+  function getAmount(text) {
+    const lines = text.split("\n").map(x => x.trim());
+
+    const labelIndex = lines.findIndex(line =>
+      /desired amount of stardust/i.test(line)
     );
 
-    return match ? match[1].trim() : "";
+    if (labelIndex < 0) return null;
+
+    for (const line of lines.slice(labelIndex + 1, labelIndex + 4)) {
+      const match = line.match(
+        /\b(\d+(?:[.,]\d+)?)\s*(million|m|thousand|k|billion|b)\b/i
+      );
+
+      if (!match) continue;
+
+      const number = Number(match[1].replace(",", "."));
+      const unit = match[2].toLowerCase();
+
+      let millions = number;
+
+      if (unit === "k" || unit === "thousand") millions /= 1000;
+      if (unit === "b" || unit === "billion") millions *= 1000;
+
+      return {
+        original: match[0],
+        amountInMillions: millions
+      };
+    }
+
+    return null;
   }
 
-  function getAmount(description) {
-    const match = description.match(
-      /\b(\d+(?:[.,]\d+)?)\s*(million|m|thousand|k|billion|b)\b/i
-    );
+  function readRequest() {
+    const text = pageText();
+    const categoryLabel = findCategory(text);
 
-    if (!match) return null;
-
-    const number = Number(match[1].replace(",", "."));
-    const unit = match[2].toLowerCase();
-
-    let amountInMillions;
-
-    if (unit === "m" || unit === "million") amountInMillions = number;
-    else if (unit === "k" || unit === "thousand") amountInMillions = number / 1000;
-    else if (unit === "b" || unit === "billion") amountInMillions = number * 1000;
-
-    return {
-      original: match[0],
-      amountInMillions
-    };
-  }
-
-  function buildRequest(url, text) {
-    const categoryLabel = findStardustCategory(text);
     if (!categoryLabel) return null;
-
-    const description = getDescription(text);
 
     return {
       type: "Stardust",
       categoryLabel,
-      url,
+      url: location.href,
       platform: getPlatform(text),
-      description,
-      amount: getAmount(description),
-      visibleText: text.slice(0, 4000)
+      amount: getAmount(text),
+      visibleText: text.slice(0, 6000)
     };
   }
 
-  function readRequests() {
-    const links = [...document.querySelectorAll('a[href*="/boosting-request/"]')];
-    const requests = [];
-    const seen = new Set();
-
-    for (const link of links) {
-      const url = new URL(link.href, location.href).href;
-      if (seen.has(url)) continue;
-      seen.add(url);
-
-      let container = link;
-      let cardText = "";
-
-      for (let level = 0; level < 8 && container; level++) {
-        const text = getText(container);
-
-        if (text && text.length < 5000 && findStardustCategory(text)) {
-          cardText = text;
-          break;
-        }
-
-        container = container.parentElement;
-      }
-
-      if (cardText) {
-        const request = buildRequest(url, cardText);
-        if (request) requests.push(request);
-      }
-    }
-
-    if (
-      requests.length === 0 &&
-      location.pathname.includes("/boosting-request/")
-    ) {
-      const request = buildRequest(location.href, getText(document.body));
-      if (request) requests.push(request);
-    }
-
-    return requests;
-  }
-
-  function readVisibleListing() {
+  function readListing() {
     return {
-      title: document.title || "",
+      title: document.title,
       url: location.href,
-      requests: readRequests()
+      requests: [readRequest()].filter(Boolean)
     };
   }
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message?.type === "POKEVERSE_READ_LISTING") {
-      sendResponse(readVisibleListing());
+      sendResponse(readListing());
     }
   });
 })();
