@@ -104,7 +104,7 @@ th{color:var(--muted);font-weight:600}
       <button class="btn secondary" onclick="showPage('autochat')">Auto-Chat Settings</button>
     </div>
   </div>
-  <div class="card"><h2>System Information</h2><p class="muted">Frontend: Active<br>Local storage: Enabled<br>Marketplace connection: Not connected<br>Browser extension: Not installed<br>Backend: Not connected</p></div>
+  <div class="card"><h2>System Information</h2><p class="muted">Frontend: Active<br>Local storage: Enabled<br>Marketplace connection: Not connected<br>Browser extension: Not connected<br>Backend: Not connected</p></div>
 </section>
 
 <section class="page" id="listing">
@@ -115,7 +115,6 @@ th{color:var(--muted);font-weight:600}
       <label><input type="radio" name="listing-type" value="Item" onchange="toggleListingType()"> Item</label>
     </div>
   </div>
-
   <form id="account-form" class="card">
     <h2>Pokémon GO Account Listing</h2>
     <div class="field"><label>Listing title</label><input name="title" required placeholder="Enter account title"></div>
@@ -140,7 +139,6 @@ th{color:var(--muted);font-weight:600}
     <div class="field"><label>Photos (up to 20)</label><input name="photos" type="file" accept="image/*" multiple></div>
     <button class="btn" type="submit">Add Account to Queue</button>
   </form>
-
   <form id="item-form" class="card hidden">
     <h2>Item Listing</h2>
     <div class="field"><label>Listing title</label><input name="title" required placeholder="Enter item title"></div>
@@ -199,7 +197,6 @@ th{color:var(--muted);font-weight:600}
       <label><input type="checkbox" id="boost-android"> Android</label>
     </div>
   </div>
-
   <div class="card">
     <div class="switchrow"><strong>Power Leveling</strong><input type="checkbox" id="level-enabled"></div>
     <h3>Price Brackets</h3>
@@ -210,7 +207,6 @@ th{color:var(--muted);font-weight:600}
     <div id="level-multipliers"></div>
     <button class="btn secondary small" onclick="addMultiplier('level-multipliers')">＋ Add multiplier</button>
   </div>
-
   <div class="card">
     <div class="switchrow"><strong>Item Farming</strong><input type="checkbox" id="farming-enabled"></div>
     <h3>Item Rates</h3>
@@ -220,7 +216,6 @@ th{color:var(--muted);font-weight:600}
     <div id="farming-multipliers"></div>
     <button class="btn secondary small" onclick="addMultiplier('farming-multipliers')">＋ Add multiplier</button>
   </div>
-
   <div class="card">
     <div class="switchrow"><strong>Grunt Boost</strong><input type="checkbox" id="grunt-enabled"></div>
     <div class="grid">
@@ -246,11 +241,7 @@ th{color:var(--muted);font-weight:600}
       <div class="field"><label>Price per 1M ($)</label><input id="dust-price" type="number" min="0" step=".01"></div>
       <div class="field"><label>Maximum amount (M, 0 = unlimited)</label><input id="dust-max" type="number" min="0" step=".1"></div>
     </div>
-    <div class="field"><label>Delivery time</label>
-      <select id="dust-delivery">
-        <option>20 minutes</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>5 hours</option><option>8 hours</option><option>12 hours</option><option>1 day</option><option>2 days</option><option>3 days</option><option>7 days</option><option>14 days</option><option>28 days</option><option>45 days</option><option>60 days</option>
-      </select>
-    </div>
+    <div class="field"><label>Delivery time</label><select id="dust-delivery"><option>20 minutes</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>5 hours</option><option>8 hours</option><option>12 hours</option><option>1 day</option><option>2 days</option><option>3 days</option><option>7 days</option><option>14 days</option><option>28 days</option><option>45 days</option><option>60 days</option></select></div>
   </div>
   <div class="card">
     <h2>Price Multipliers</h2>
@@ -318,7 +309,7 @@ th{color:var(--muted);font-weight:600}
     <div class="notice">Your data is stored in this browser. Clearing browser storage may remove your saved drafts and settings.</div>
     <div class="switchrow"><span>Local configuration storage</span><span class="tag">Enabled</span></div>
     <div class="switchrow"><span>Marketplace connection</span><span class="tag">Not connected</span></div>
-    <div class="switchrow"><span>Browser extension</span><span class="tag">Not installed</span></div>
+    <div class="switchrow"><span>Browser extension</span><span class="tag">Connection available after extension reload</span></div>
     <div class="switchrow"><span>Backend connection</span><span class="tag">Not connected</span></div>
     <div class="actions"><button class="btn secondary" onclick="exportSettings()">Export Settings</button><button class="btn danger" onclick="resetSettings()">Reset Settings</button></div>
   </div>
@@ -328,7 +319,10 @@ th{color:var(--muted);font-weight:600}
   <div class="card">
     <h2>⌘ Console</h2>
     <p class="muted">Local dashboard activity and configuration events.</p>
-    <div class="log" id="console-log">PokeVerse Union initialized.\nLocal dashboard ready.\nMarketplace integration: disconnected.\n</div>
+    <div class="log" id="console-log">PokeVerse Union initialized.
+Local dashboard ready.
+Marketplace integration: disconnected.
+</div>
     <div class="actions"><button class="btn secondary" onclick="clearLog()">Clear Console</button></div>
   </div>
 </section>
@@ -339,7 +333,14 @@ th{color:var(--muted);font-weight:600}
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-function log(message){$('console-log').textContent+=new Date().toLocaleTimeString()+'  '+message+'\n';$('console-log').scrollTop=$('console-log').scrollHeight}
+
+const POKEVERSE_EXTENSION_ID='pcehecbkkobmlgfnhigdiofphhnpppce';
+
+function log(message){
+ $('console-log').textContent+=new Date().toLocaleTimeString()+'  '+message+'\n';
+ $('console-log').scrollTop=$('console-log').scrollHeight;
+}
+
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
@@ -348,6 +349,7 @@ function showPage(id){
  if(id==='queue')renderQueue();
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
 function toggleListingType(){
  const type=document.querySelector('[name="listing-type"]:checked').value;
  $('account-form').classList.toggle('hidden',type!=='Account');
@@ -366,6 +368,7 @@ function addToQueue(type,form){
 }
 $('account-form').addEventListener('submit',e=>{e.preventDefault();addToQueue('Account',e.target)});
 $('item-form').addEventListener('submit',e=>{e.preventDefault();addToQueue('Item',e.target)});
+
 function renderQueue(){
  const items=getQueue();$('stat-queue').textContent=items.length;
  $('queue-body').innerHTML=items.map(x=>`<tr><td>${escapeHTML(x.type)}</td><td>${escapeHTML(x.title||'Untitled')}</td><td>$${escapeHTML(x.price||'0')}</td><td>${escapeHTML(x.quantity||'1')}</td><td><button class="btn danger small" onclick="removeQueue(${x.id})">Remove</button></td></tr>`).join('');
@@ -375,7 +378,11 @@ function removeQueue(id){saveQueue(getQueue().filter(x=>x.id!==id));log('Draft r
 function clearQueue(){if(confirm('Clear all queued drafts?')){saveQueue([]);log('Queue cleared.')}}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function exportQueue(){download('pokeverse-queue.json',JSON.stringify(getQueue(),null,2))}
-function download(name,content){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type:'application/json'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function download(name,content){
+ const a=document.createElement('a');
+ const u=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+}
 function addDiscount(){
  const d=document.createElement('div');d.className='itemrow';
  d.innerHTML='<div><label>Minimum quantity</label><input type="number" min="1" placeholder="Quantity"></div><div><label>Discount (%)</label><input type="number" min="0" max="100" placeholder="%"></div><button type="button" class="btn danger small" onclick="this.parentElement.remove()">Remove</button>';
@@ -383,18 +390,22 @@ function addDiscount(){
 }
 function startDitto(){
  const url=$('ditto-url').value.trim();
- if(!/^https:\/\/(www\.)?eldorado\.gg\//i.test(url)){ $('ditto-result').textContent='Please enter a valid HTTPS Eldorado listing URL.';return}
+ if(!/^https:\/\/(www\.)?eldorado\.gg\//i.test(url)){
+  $('ditto-result').textContent='Please enter a valid HTTPS Eldorado listing URL.';return;
+ }
  $('ditto-result').textContent='URL accepted. Automatic extraction is not connected. Enter the listing details below manually, then review before adding your draft.';
  $('ditto-title').focus();log('Ditto Copy URL entered. Manual review required.');
 }
 function addDittoDraft(){
- const title=$('ditto-title').value.trim();if(!title){alert('Enter a listing title first.');return}
+ const title=$('ditto-title').value.trim();
+ if(!title){alert('Enter a listing title first.');return}
  const item={id:Date.now(),type:$('ditto-type').value,title,description:$('ditto-description').value,price:$('ditto-price').value,delivery:$('ditto-delivery').value,quantity:1,created:new Date().toISOString(),source:'Ditto Copy draft'};
  saveQueue([...getQueue(),item]);log('Ditto Copy draft added to queue.');alert('Draft added to queue.');
 }
+
 function addBoostRow(id,labels,values=[]){
  const d=document.createElement('div');d.className='itemrow';
- d.innerHTML=labels.map((label,i)=>`<div><label>${escapeHTML(label)}</label><input type="number" min="0" step="any" placeholder="${escapeHTML(label)}" value="${escapeHTML(values[i]||'')}"></div>`).join('')+
+ d.innerHTML=labels.map((label,i)=>`<div><label>${escapeHTML(label)}</label><input type="text" placeholder="${escapeHTML(label)}" value="${escapeHTML(values[i]||'')}"></div>`).join('')+
  '<div class="checks"><label><input type="checkbox" checked> Skip</label></div><button type="button" class="btn danger small" onclick="this.parentElement.remove()">Remove</button>';
  $(id).appendChild(d);
 }
@@ -413,41 +424,116 @@ function addMessageGroup(data={}){
 }
 function collectRows(id){
  return [...$(id).children].map(row=>({
-  values:[...row.querySelectorAll('input[type="number"]')].map(i=>i.value),
+  values:[...row.querySelectorAll('input:not([type="checkbox"])')].map(i=>i.value),
   skip:!!row.querySelector('input[type="checkbox"]')?.checked,
-  name:row.querySelector('input:not([type="number"])')?.value||''
+  name:row.querySelector('input:not([type="checkbox"]):not([type="number"])')?.value||''
  }));
 }
+
+/* Save locally first, then send the same settings to the installed extension. */
 function saveBoosting(){
  const ids=['boost-ios','boost-android','level-enabled','level-min','farming-enabled','farming-min','grunt-enabled','grunt-price','grunt-hours','grunt-max','grunt-min'];
- const data={};ids.forEach(id=>data[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);
- ['level-brackets','level-multipliers','farming-rows','farming-multipliers','leader-rows','grunt-multipliers'].forEach(id=>data[id]=collectRows(id));
- write('pv_boosting',data);log('Boosting settings saved locally.');alert('Boosting settings saved.');
+ const data={};
+ ids.forEach(id=>{
+  data[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;
+ });
+ ['level-brackets','level-multipliers','farming-rows','farming-multipliers','leader-rows','grunt-multipliers'].forEach(id=>{
+  data[id]=collectRows(id);
+ });
+
+ try{
+  write('pv_boosting',data);
+  log('Boosting settings saved locally.');
+ }catch(error){
+  log('Local save failed: '+error.message);
+  alert('Could not save settings in this browser.');
+  return;
+ }
+
+ if(typeof chrome==='undefined'||!chrome.runtime||typeof chrome.runtime.sendMessage!=='function'){
+  log('Extension API unavailable. Settings remain saved locally.');
+  alert('Settings saved locally. The extension connection is not available on this page yet.');
+  return;
+ }
+
+ chrome.runtime.sendMessage(
+  POKEVERSE_EXTENSION_ID,
+  {type:'POKEVERSE_SAVE_BOOSTING',settings:data},
+  response=>{
+   const error=chrome.runtime.lastError;
+   if(error){
+    log('Extension sync failed: '+error.message);
+    alert('Settings saved locally, but extension sync failed. Check that the PokeVerse Union extension is installed and reloaded.');
+    return;
+   }
+   if(response&&response.ok){
+    log('Boosting settings synchronized with PokeVerse Union extension.');
+    alert('Boosting settings saved locally and synchronized with the extension.');
+   }else{
+    log('Extension returned an error: '+(response?.error||'Unknown error'));
+    alert('Settings saved locally. Extension did not confirm synchronization.');
+   }
+  }
+ );
 }
+
 function loadBoosting(){
  const d=read('pv_boosting',{});
- Object.entries(d).forEach(([id,v])=>{if($(id)&&!Array.isArray(v)){if($(id).type==='checkbox')$(id).checked=v;else $(id).value=v}});
+ Object.entries(d).forEach(([id,v])=>{
+  if($(id)&&!Array.isArray(v)){
+   if($(id).type==='checkbox')$(id).checked=v;
+   else $(id).value=v;
+  }
+ });
  ['level-brackets','level-multipliers','farming-rows','farming-multipliers','leader-rows','grunt-multipliers'].forEach(id=>{
   (d[id]||[]).forEach(r=>{
-   if(id.includes('multipliers')){addMultiplier(id);const el=$(id).lastElementChild;const inputs=el.querySelectorAll('input');inputs[0].value=r.name||'';inputs[1].value=r.values?.[0]||'';inputs[2].checked=!!r.skip}
-   else{const labels=id==='level-brackets'?['From','To','$/Level','Hours/Level']:id==='leader-rows'?['Leader','Extra $','Hours']:id==='farming-rows'?['Item','$/100','Hours/100']:['From','To'];addBoostRow(id,labels,r.values);const el=$(id).lastElementChild;const checks=el.querySelectorAll('input[type=checkbox]');if(checks[0])checks[0].checked=!!r.skip}
-  })
+   if(id.includes('multipliers')){
+    addMultiplier(id);
+    const el=$(id).lastElementChild;
+    const inputs=el.querySelectorAll('input');
+    inputs[0].value=r.name||'';
+    inputs[1].value=r.values?.[0]||'';
+    inputs[2].checked=!!r.skip;
+   }else{
+    const labels=id==='level-brackets'?['From','To','$/Level','Hours/Level']:id==='leader-rows'?['Leader','Extra $','Hours']:id==='farming-rows'?['Item','$/100','Hours/100']:['From','To'];
+    addBoostRow(id,labels,r.values);
+    const el=$(id).lastElementChild;
+    const checks=el.querySelectorAll('input[type=checkbox]');
+    if(checks[0])checks[0].checked=!!r.skip;
+   }
+  });
  });
 }
+
 function saveStardust(){
- const d={};['stardust-enabled','dust-price','dust-max','dust-delivery'].forEach(id=>d[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);
- d.multipliers=collectRows('dust-multipliers');write('pv_stardust',d);log('Stardust settings saved locally.');alert('Stardust settings saved.');
+ const d={};
+ ['stardust-enabled','dust-price','dust-max','dust-delivery'].forEach(id=>d[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);
+ d.multipliers=collectRows('dust-multipliers');
+ write('pv_stardust',d);log('Stardust settings saved locally.');alert('Stardust settings saved.');
 }
 function loadStardust(){
  const d=read('pv_stardust',{});
- ['stardust-enabled','dust-price','dust-max','dust-delivery'].forEach(id=>{if(d[id]!==undefined){if($(id).type==='checkbox')$(id).checked=d[id];else $(id).value=d[id]}});
- (d.multipliers||[]).forEach(r=>{addMultiplier('dust-multipliers');const el=$('dust-multipliers').lastElementChild;const i=el.querySelectorAll('input');i[0].value=r.name||'';i[1].value=r.values?.[0]||'';i[2].checked=!!r.skip});
+ ['stardust-enabled','dust-price','dust-max','dust-delivery'].forEach(id=>{
+  if(d[id]!==undefined){
+   if($(id).type==='checkbox')$(id).checked=d[id];
+   else $(id).value=d[id];
+  }
+ });
+ (d.multipliers||[]).forEach(r=>{
+  addMultiplier('dust-multipliers');
+  const el=$('dust-multipliers').lastElementChild;
+  const i=el.querySelectorAll('input');
+  i[0].value=r.name||'';i[1].value=r.values?.[0]||'';i[2].checked=!!r.skip;
+ });
 }
 function parseDust(){
  const raw=$('dust-request').value.toLowerCase().replace(/,/g,'').trim();
  const result=$('dust-parse-result');
  if(!raw){result.textContent='Enter a customer request first.';return}
- if(/\d\s*(?:-|–|to)\s*\d/.test(raw)){result.textContent='Ambiguous range detected. No amount selected. Manual review required.';log('Stardust parser: ambiguous range; no offer action.');return}
+ if(/\d\s*(?:-|–|to)\s*\d/.test(raw)){
+  result.textContent='Ambiguous range detected. No amount selected. Manual review required.';
+  log('Stardust parser: ambiguous range; no offer action.');return;
+ }
  const match=raw.match(/(\d+(?:\.\d+)?)\s*(m|million|k|thousand)?/i);
  if(!match){result.textContent='No clear amount found. Manual review required.';return}
  let n=Number(match[1]);const unit=(match[2]||'').toLowerCase();
@@ -465,7 +551,12 @@ function saveAutoChat(){
 }
 function loadAutoChat(){
  const d=read('pv_autochat',{});
- Object.entries(d).forEach(([id,v])=>{if($(id)&&id!=='groups'){if($(id).type==='checkbox')$(id).checked=v;else $(id).value=v}});
+ Object.entries(d).forEach(([id,v])=>{
+  if($(id)&&id!=='groups'){
+   if($(id).type==='checkbox')$(id).checked=v;
+   else $(id).value=v;
+  }
+ });
  (d.groups||[]).forEach(addMessageGroup);
 }
 function exportSettings(){
@@ -478,16 +569,31 @@ function resetSettings(){
  location.reload();
 }
 function clearLog(){$('console-log').textContent='Console cleared.\n'}
+
 function init(){
- addBoostRow('farming-rows',['Berries','$/100','Hours/100'],['','','']);
+ addBoostRow('farming-rows',['Item','$/100','Hours/100'],['Berries','','']);
  $('farming-rows').lastElementChild.querySelector('input').value='Berries';
- ['Poké Balls','Potions','Rare Candies','Revives'].forEach(name=>{addBoostRow('farming-rows',[name,'$/100','Hours/100']);$('farming-rows').lastElementChild.querySelector('input').value=name});
- ['Cliff','Sierra','Arlo'].forEach(name=>{addBoostRow('leader-rows',[name,'Extra $','Hours']);$('leader-rows').lastElementChild.querySelector('input').value=name});
- addMultiplier('level-multipliers');let l=$('level-multipliers').lastElementChild.querySelectorAll('input');l[0].value='Stream';l[1].value='1.2';
- addMultiplier('level-multipliers');l=$('level-multipliers').lastElementChild.querySelectorAll('input');l[0].value='Offline mode';l[1].value='1.1';
+ ['Poké Balls','Potions','Rare Candies','Revives'].forEach(name=>{
+  addBoostRow('farming-rows',['Item','$/100','Hours/100'],[name,'','']);
+  $('farming-rows').lastElementChild.querySelector('input').value=name;
+ });
+ ['Cliff','Sierra','Arlo'].forEach(name=>{
+  addBoostRow('leader-rows',['Leader','Extra $','Hours'],[name,'','']);
+  $('leader-rows').lastElementChild.querySelector('input').value=name;
+ });
+ addMultiplier('level-multipliers');
+ let l=$('level-multipliers').lastElementChild.querySelectorAll('input');
+ l[0].value='Stream';l[1].value='1.2';
+ addMultiplier('level-multipliers');
+ l=$('level-multipliers').lastElementChild.querySelectorAll('input');
+ l[0].value='Offline mode';l[1].value='1.1';
  ['farming-multipliers','grunt-multipliers','dust-multipliers'].forEach(id=>{
-  addMultiplier(id);let a=$(id).lastElementChild.querySelectorAll('input');a[0].value='Stream';a[1].value='1.2';
-  addMultiplier(id);a=$(id).lastElementChild.querySelectorAll('input');a[0].value='Offline mode';a[1].value='1.1';
+  addMultiplier(id);
+  let a=$(id).lastElementChild.querySelectorAll('input');
+  a[0].value='Stream';a[1].value='1.2';
+  addMultiplier(id);
+  a=$(id).lastElementChild.querySelectorAll('input');
+  a[0].value='Offline mode';a[1].value='1.1';
  });
  loadBoosting();loadStardust();loadAutoChat();renderQueue();
 }
