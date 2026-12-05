@@ -1,0 +1,21 @@
+
+{
+  "manifest_version": 3,
+  "name": "PokeVerse Union Connector",
+  "version": "1.0.0",
+  "description": "Reads visible listing information for review in PokeVerse Union.",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "https://www.eldorado.gg/*"
+  ],
+  "action": {
+    "default_title": "PokeVerse Union Connector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.eldorado.gg/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
