@@ -2,14 +2,24 @@
 {
   "manifest_version": 3,
   "name": "PokeVerse Union Connector",
-  "version": "1.0.0",
-  "description": "Reads visible Eldorado listing information for review in PokeVerse Union.",
+  "version": "1.1.0",
+  "description": "Connects PokeVerse Union dashboard settings to the browser extension.",
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "tabs",
+    "storage"
   ],
   "host_permissions": [
     "https://www.eldorado.gg/*"
   ],
+  "externally_connectable": {
+    "matches": [
+      "https://oopsallweedle-a11y.github.io/*"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_title": "PokeVerse Union Connector",
     "default_popup": "popup.html"
@@ -26,3 +36,4 @@
     }
   ]
 }
+tttttttt
