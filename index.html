@@ -6,370 +6,431 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PokeVerse Union</title>
 <style>
-:root {
-  --bg:#090b13; --panel:#111522; --panel2:#171d2d;
-  --line:#252d40; --text:#edf0fa; --muted:#8993aa;
-  --purple:#9565ff; --blue:#398cff; --green:#35d49a;
-  --red:#ff647c;
-}
+:root{--bg:#0b0d14;--panel:#141824;--panel2:#1b2130;--line:#293247;--text:#eef1fa;--muted:#929bb0;--purple:#8b5cf6;--blue:#477dff;--green:#37c991;--red:#ff647c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,Arial,sans-serif}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d101a;border-right:1px solid var(--line);
-padding:24px 15px;position:fixed;inset:0 auto 0 0;overflow:auto}
-.brand{font-size:21px;font-weight:800;margin:0 8px 8px}
-.brand span{color:var(--purple)}
-.subbrand{color:var(--muted);font-size:11px;margin:0 8px 28px}
-.nav-label{font-size:10px;color:#66718b;font-weight:700;
-letter-spacing:1.5px;margin:23px 10px 9px}
-.nav{display:flex;align-items:center;gap:12px;width:100%;
-border:0;background:transparent;color:#aab3c8;padding:12px;
-border-radius:9px;text-align:left;cursor:pointer;font-size:13px;margin:3px 0}
-.nav:hover,.nav.active{background:#201a38;color:white}
-.nav.active{box-shadow:inset 3px 0 var(--purple)}
-.nav .ico{width:20px;text-align:center;font-size:16px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:27px 34px}
-.topbar{display:flex;justify-content:space-between;align-items:center;
-margin-bottom:30px;gap:15px}
-.page-title{font-size:24px;font-weight:750}
-.page-sub{font-size:12px;color:var(--muted);margin-top:6px}
-.status{border:1px solid var(--line);padding:9px 13px;border-radius:9px;
-font-size:12px;color:var(--muted)}
-.status b{color:var(--red)}
-.section{display:none}.section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:13px;padding:19px;margin-bottom:17px}
-.stat-label{font-size:12px;color:var(--muted)}
-.stat-value{font-size:27px;font-weight:750;margin-top:13px}
-.stat-note{font-size:11px;color:var(--muted);margin-top:8px}
-.card-head{display:flex;justify-content:space-between;align-items:center;
-margin-bottom:18px;gap:12px}
-h2{font-size:15px;margin:0}h3{font-size:13px;margin:0 0 14px}
-.muted{color:var(--muted);font-size:12px}
-.pill{font-size:10px;padding:5px 9px;border-radius:20px;
-background:#25203b;color:#c5aaff}
-.btn{border:0;border-radius:8px;padding:10px 14px;
-background:linear-gradient(110deg,var(--purple),var(--blue));
-color:white;font-weight:650;font-size:12px;cursor:pointer}
-.btn.secondary{background:#20283a;border:1px solid var(--line)}
-.btn.danger{background:#48212d}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#10131d;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0}
+.logo{font-size:20px;font-weight:800;padding:8px 12px 28px}
+.logo span{color:#a78bfa}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:9px}
+.nav button:hover,.nav button.active{background:#27213e;color:white}
+main{flex:1;min-width:0;padding:30px;max-width:1500px;margin:auto;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:15px}
+h1{font-size:27px;margin:0 0 7px}
+h2{font-size:17px;margin:0 0 16px}
+h3{font-size:14px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.55}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-weight:650;font-size:13px}
+input,textarea,select{width:100%;background:#0e121c;border:1px solid #30394d;border-radius:8px;padding:11px;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+textarea{resize:vertical;min-height:90px}
+.hint{font-size:11px;color:var(--muted);line-height:1.5}
+.btn{border:0;border-radius:8px;padding:11px 16px;color:white;background:linear-gradient(110deg,var(--purple),var(--blue));font-weight:700}
+.btn.secondary{background:#252d40;border:1px solid #35405a}
+.btn.green{background:#147b5b}
+.btn.red{background:#542633}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.field{margin-bottom:15px}
-label{display:block;color:#aab3c8;font-size:11px;margin-bottom:7px}
-input,select,textarea{width:100%;background:#0b0f19;color:white;
-border:1px solid var(--line);border-radius:8px;padding:11px;
-font-size:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--purple)}
-textarea{min-height:90px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{text-align:left;color:var(--muted);font-weight:500;padding:12px;
-border-bottom:1px solid var(--line)}
-td{padding:14px 12px;border-bottom:1px solid #202638}
-.empty{text-align:center;color:var(--muted);padding:35px}
-.activity{display:flex;justify-content:space-between;padding:14px 0;
-border-bottom:1px solid var(--line);font-size:12px}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;
-padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
-.switch{accent-color:var(--purple);width:17px;height:17px}
-.notice{background:#171c2c;border:1px solid #303954;padding:13px;
-border-radius:9px;color:#aab5cc;font-size:11px;line-height:1.6}
-pre{white-space:pre-wrap;color:#aab5cc;font-size:11px;line-height:1.7}
-@media(max-width:900px){
-.sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px);
-padding:22px 18px}.grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
-.app{display:block}.sidebar{position:relative;width:100%;height:auto;
-max-height:260px}.main{margin:0;width:100%;padding:18px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.form-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}
-}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.tabs button.active{background:#30234f;border-color:var(--purple);color:white}
+.hidden{display:none!important}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-top:14px}
+.photo{position:relative;background:#0e121c;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.photo img{width:100%;height:105px;object-fit:cover;display:block}
+.photo .photo-actions{padding:7px;display:flex;justify-content:space-between;gap:5px}
+.photo button{font-size:11px;padding:5px 7px;border:0;border-radius:5px;background:#293247;color:white}
+.photo .main-tag{position:absolute;top:6px;left:6px;background:var(--purple);padding:4px 6px;border-radius:5px;font-size:10px}
+.discount-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin:8px 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}
+.stat strong{font-size:25px;display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted)}
+.status{color:var(--green)}
+.notice{background:#201c34;border:1px solid #49366e;padding:13px;border-radius:9px;color:#d8ccff;line-height:1.5}
+.warning{background:#33251c;border:1px solid #70502f;padding:13px;border-radius:9px;color:#f3d3a7;line-height:1.5}
+.queue-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.queue-item:last-child{border:0}
+.page{display:none}.page.active{display:block}
+@media(max-width:800px){.layout{display:block}aside{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}main{padding:18px}.grid,.grid.three{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand">PokeVerse <span>Union</span></div>
-  <div class="subbrand">MARKETPLACE MANAGEMENT</div>
-  <div class="nav-label">MAIN</div>
-  <button class="nav active" data-page="overview"><span class="ico">◈</span>Overview</button>
-  <button class="nav" data-page="newlisting"><span class="ico">＋</span>New Listing</button>
-  <button class="nav" data-page="listings"><span class="ico">▤</span>Listings</button>
-  <div class="nav-label">SERVICES</div>
-  <button class="nav" data-page="boosting"><span class="ico">⚡</span>Boosting</button>
-  <button class="nav" data-page="stardustboost"><span class="ico">✦</span>Stardust Boosting</button>
-  <button class="nav" data-page="stardust"><span class="ico">◆</span>Stardust Currency</button>
-  <div class="nav-label">AUTOMATION</div>
-  <button class="nav" data-page="autochat"><span class="ico">✉</span>Auto-Chat</button>
-  <button class="nav" data-page="discord"><span class="ico">◉</span>Discord</button>
-  <div class="nav-label">SYSTEM</div>
-  <button class="nav" data-page="settings"><span class="ico">⚙</span>General Settings</button>
-  <button class="nav" data-page="referral"><span class="ico">♧</span>Referral</button>
-  <button class="nav" data-page="console"><span class="ico">⌘</span>Console</button>
+<div class="layout">
+<aside>
+  <div class="logo">PokeVerse <span>Union</span></div>
+  <nav class="nav">
+    <button class="active" data-page="overview">◈ Overview</button>
+    <button data-page="new">＋ New Listing</button>
+    <button data-page="queue">▤ Listing Queue</button>
+    <button data-page="ditto">⧉ Ditto Copy</button>
+    <button data-page="autochat">✉ Auto-Chat</button>
+    <button data-page="settings">⚙ Settings</button>
+    <button data-page="console">⌘ Console</button>
+  </nav>
 </aside>
 
-<main class="main">
-<header class="topbar">
-  <div><div class="page-title" id="pageTitle">Overview</div>
-  <div class="page-sub">Manage your marketplace workspace</div></div>
-  <div class="status">BOT STATUS: <b>● STOPPED</b></div>
+<main>
+<header>
+  <div><h1 id="page-title">Overview</h1><div class="muted">Pokémon GO marketplace workspace</div></div>
+  <span class="status">● Local preview</span>
 </header>
 
-<section class="section active" id="overview">
-  <div class="grid">
-    <div class="card"><div class="stat-label">Active Listings</div><div class="stat-value" id="activeCount">0</div><div class="stat-note">Saved local drafts</div></div>
-    <div class="card"><div class="stat-label">Total Sales</div><div class="stat-value">0</div><div class="stat-note">Not connected</div></div>
-    <div class="card"><div class="stat-label">Revenue</div><div class="stat-value">₹0</div><div class="stat-note">Not connected</div></div>
-    <div class="card"><div class="stat-label">Bot Status</div><div class="stat-value" style="font-size:20px;color:var(--red)">Stopped</div><div class="stat-note">Extension not connected</div></div>
+<section class="page active" id="overview">
+  <div class="grid three">
+    <div class="stat">Queued listings<strong id="stat-queue">0</strong></div>
+    <div class="stat">Account drafts<strong id="stat-accounts">0</strong></div>
+    <div class="stat">Item drafts<strong id="stat-items">0</strong></div>
   </div>
-  <div class="card">
-    <div class="card-head"><h2>Quick Actions</h2><span class="pill">WORKSPACE</span></div>
+  <div class="panel" style="margin-top:18px">
+    <h2>Quick actions</h2>
     <div class="row">
-      <button class="btn" onclick="showPage('newlisting')">＋ Create Listing</button>
-      <button class="btn secondary" onclick="showPage('listings')">View Listings</button>
-      <button class="btn secondary" onclick="showPage('settings')">Settings</button>
+      <button class="btn" onclick="showPage('new')">＋ Create listing</button>
+      <button class="btn secondary" onclick="showPage('ditto')">⧉ Copy Eldorado listing</button>
+      <button class="btn secondary" onclick="showPage('queue')">View queue</button>
     </div>
   </div>
-  <div class="card">
-    <div class="card-head"><h2>Recent Activity</h2><span class="muted">Local activity</span></div>
-    <div id="recentActivity" class="empty">No activity yet.</div>
-  </div>
+  <div class="notice">This version saves drafts and queue entries in this browser. It does not yet connect to Eldorado or publish listings.</div>
 </section>
 
-<section class="section" id="newlisting">
-  <div class="card">
-    <div class="card-head"><h2>Create New Listing</h2><span class="pill">DRAFT</span></div>
-    <div class="notice">This form currently saves a local draft in this browser. It does not publish to Eldorado.</div><br>
-    <form id="listingForm">
-      <div class="form-grid">
-        <div class="field"><label>Listing title</label><input id="listingTitle" required placeholder="Enter listing title"></div>
-        <div class="field"><label>Category</label><select id="listingCategory"><option>Account</option><option>Items</option><option>Power Leveling</option><option>Item Farming</option><option>Grunt Boost</option><option>Stardust</option></select></div>
-        <div class="field"><label>Price</label><input id="listingPrice" type="number" min="0" step="0.01" required placeholder="0.00"></div>
-        <div class="field"><label>Delivery time</label><select id="listingDelivery"><option>20 minutes</option><option>1 hour</option><option>5 hours</option><option>12 hours</option><option>1 day</option><option>7 days</option></select></div>
-        <div class="field"><label>Device</label><select id="listingDevice"><option>Android</option><option>iOS</option><option>Both</option><option>Not applicable</option></select></div>
-        <div class="field"><label>Team</label><select id="listingTeam"><option>Choose per listing</option><option>Instinct</option><option>Mystic</option><option>Valor</option><option>Neutral</option><option>Other</option></select></div>
+<section class="page" id="new">
+  <div class="tabs">
+    <button class="active" id="account-tab" onclick="switchType('account')">Account listing</button>
+    <button id="item-tab" onclick="switchType('item')">Item listing</button>
+  </div>
+
+  <form id="account-form" onsubmit="addListing(event,'account')">
+    <div class="panel">
+      <h2>Title and description</h2>
+      <div class="grid">
+        <div class="field full"><label>Title *</label><input name="title" maxlength="160" required placeholder="Enter listing title"><span class="hint">0/160 · Eldorado title rules apply; use no more than two keywords.</span></div>
+        <div class="field full"><label>Description (optional)</label><textarea name="description" maxlength="2000" placeholder="Describe exactly what the listing includes"></textarea><span class="hint">No links or contact details. Describe exactly what is included.</span></div>
       </div>
-      <div class="field"><label>Description</label><textarea id="listingDescription" placeholder="Describe your listing"></textarea></div>
-      <div class="field"><label>Original email included?</label><select id="listingEmail"><option>Choose per listing</option><option>Yes</option><option>No</option></select></div>
-      <button class="btn" type="submit">Save Draft</button>
-    </form>
-  </div>
-</section>
-
-<section class="section" id="listings">
-  <div class="card">
-    <div class="card-head"><h2>Your Listings</h2><button class="btn" onclick="showPage('newlisting')">＋ New Listing</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="listingRows"><tr><td colspan="5" class="empty">No drafts created.</td></tr></tbody></table></div>
-  </div>
-</section>
-
-<section class="section" id="boosting">
-  <div class="grid">
-    <div class="card"><h2>Power Leveling</h2><p class="muted">Manage service listing drafts.</p><button class="btn" onclick="newFor('Power Leveling')">Create Draft</button></div>
-    <div class="card"><h2>Item Farming</h2><p class="muted">Manage item farming service drafts.</p><button class="btn" onclick="newFor('Item Farming')">Create Draft</button></div>
-    <div class="card"><h2>Grunt Boost</h2><p class="muted">Manage Grunt Boost service drafts.</p><button class="btn" onclick="newFor('Grunt Boost')">Create Draft</button></div>
-  </div>
-</section>
-
-<section class="section" id="stardustboost">
-  <div class="card"><h2>Stardust Boosting</h2><p class="muted">Manage Stardust boosting service drafts.</p><button class="btn" onclick="newFor('Stardust Boosting')">Create Draft</button></div>
-</section>
-
-<section class="section" id="stardust">
-  <div class="card"><h2>Stardust Currency</h2><p class="muted">Manage Stardust currency listing drafts.</p><button class="btn" onclick="newFor('Stardust')">Create Draft</button></div>
-</section>
-
-<section class="section" id="autochat">
-  <div class="card">
-    <div class="card-head"><h2>Auto-Chat Templates</h2><span class="pill">LOCAL SETTINGS</span></div>
-    <div class="notice">Templates are saved locally only. Sending messages requires a permitted integration and must respect marketplace messaging rules.</div><br>
-    <div class="field"><label>Account purchase message</label><textarea id="chatAccount" placeholder="Hello {buyer_name}, thank you for your purchase!"></textarea></div>
-    <div class="field"><label>Item purchase message</label><textarea id="chatItem" placeholder="Thank you for your order, {buyer_name}!"></textarea></div>
-    <div class="field"><label>Order delivered message</label><textarea id="chatDelivered" placeholder="Your order has been delivered."></textarea></div>
-    <div class="field"><label>Offer message</label><textarea id="chatOffer" placeholder="Thank you for your offer!"></textarea></div>
-    <button class="btn" onclick="saveChats()">Save Templates</button>
-  </div>
-</section>
-
-<section class="section" id="discord">
-  <div class="card">
-    <h2>Discord Integration</h2><br>
-    <div class="notice">Keep webhook URLs private. Never paste them into public source code. A secure backend will be needed to use them.</div><br>
-    <div class="field"><label>Notifications enabled</label><select id="discordEnabled"><option>No</option><option>Yes</option></select></div>
-    <div class="toggle-row"><span>New sale notifications</span><input class="switch" id="saleNotify" type="checkbox"></div>
-    <div class="toggle-row"><span>Buyer message notifications</span><input class="switch" id="messageNotify" type="checkbox"></div>
-    <div class="field"><label>Webhook configuration</label><input disabled placeholder="Configure securely in backend later"></div>
-    <button class="btn" onclick="saveSettings()">Save Preferences</button>
-  </div>
-</section>
-
-<section class="section" id="settings">
-  <div class="card">
-    <h2>General Settings</h2><br>
-    <h3>New Listing Defaults</h3>
-    <div class="form-grid">
-      <div class="field"><label>Account delivery time</label><select id="accountDelivery"><option>20 minutes</option><option>1 day</option></select></div>
-      <div class="field"><label>Item delivery time</label><select id="itemDelivery"><option>20 minutes</option><option>1 hour</option><option>5 hours</option><option>12 hours</option><option>1 day</option><option>7 days</option></select></div>
-      <div class="field"><label>Default device</label><select id="defaultDevice"><option>Android</option><option>iOS</option></select></div>
-      <div class="field"><label>Original email</label><select id="defaultEmail"><option>Choose per listing</option><option>Yes</option><option>No</option></select></div>
     </div>
-    <h3>Auto-Renew Preferences</h3>
-    <div class="toggle-row"><span>Enable auto-renew (requires backend)</span><input class="switch" id="autoRenew" type="checkbox"></div>
-    <div class="toggle-row"><span>Reactivate expired listings</span><input class="switch" id="reactivate" type="checkbox"></div>
-    <div class="toggle-row"><span>Preserve manually paused listings</span><input class="switch" id="preservePaused" type="checkbox" checked></div>
-    <div class="field"><label>Renewal threshold</label><select id="renewThreshold"><option>1 day</option><option>2 days</option><option>3 days</option><option>5 days</option><option>7 days</option><option>14 days</option><option>20 days</option></select></div>
-    <button class="btn" onclick="saveSettings()">Save Settings</button>
+
+    <div class="panel">
+      <h2>Account details</h2>
+      <p>Enter the exact numbers. PokéCoins and Items are in thousands (K): 100 means 100K; 0.5 means 500.</p>
+      <div class="grid">
+        <div class="field"><label>Team *</label><select name="team" required><option value="">Choose</option><option>Instinct</option><option>Mystic</option><option>Neutral</option><option>Valor</option><option>Other</option></select></div>
+        <div class="field"><label>Original email *</label><select name="originalEmail" required><option value="">Choose</option><option>Yes</option><option>No</option></select></div>
+        <div class="field"><label>Level *</label><input name="level" type="number" min="1" max="100" required></div>
+        <div class="field"><label>Legendary Pokémon *</label><input name="legendary" type="number" min="0" required></div>
+        <div class="field"><label>Shiny Pokémon *</label><input name="shiny" type="number" min="0" required></div>
+        <div class="field"><label>Stardust *</label><input name="stardust" type="number" min="0" required></div>
+        <div class="field"><label>PokéCoins (K) *</label><input name="coins" type="number" min="0" step="0.01" required><span class="hint">Example: 100 = 100K</span></div>
+        <div class="field"><label>Hundo Pokémon *</label><input name="hundo" type="number" min="0" required></div>
+        <div class="field"><label>Mythical Pokémon *</label><input name="mythical" type="number" min="0" required></div>
+        <div class="field"><label>Items (K) *</label><input name="items" type="number" min="0" step="0.01" required><span class="hint">Example: 0.5 = 500</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Quantity, price and delivery</h2>
+      <div class="grid three">
+        <div class="field"><label>Available quantity *</label><input name="quantity" type="number" min="1" value="1" required></div>
+        <div class="field"><label>Price (USD) *</label><input name="price" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label>Delivery time *</label><select name="delivery" required><option>20 min</option><option>1 day</option></select></div>
+      </div>
+      <p class="hint">Account delivery is manual through the order chat. Eldorado's displayed fee may change; check the current fee before publishing.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Photos *</h2>
+      <p>At least one photo is required. JPG, PNG or HEIC; up to 10 MB each and 20 per listing. First photo is the main photo.</p>
+      <input type="file" id="account-photos" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple>
+      <div class="photo-grid" id="account-photo-grid"></div>
+      <div class="hint" id="account-photo-count">No photos selected.</div>
+    </div>
+    <div class="row"><button class="btn" type="submit">Add to queue</button><button class="btn secondary" type="reset" onclick="clearPhotos('account')">Clear form</button></div>
+  </form>
+
+  <form id="item-form" class="hidden" onsubmit="addListing(event,'item')">
+    <div class="panel">
+      <h2>Title and description</h2>
+      <div class="grid">
+        <div class="field full"><label>Title *</label><input name="title" maxlength="160" required placeholder="Enter listing title"></div>
+        <div class="field full"><label>Description (optional)</label><textarea name="description" maxlength="2000" placeholder="Describe exactly what the listing includes"></textarea><span class="hint">No links or contact details. Maximum two keywords in title.</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Item details</h2>
+      <div class="grid">
+        <div class="field"><label>Device *</label><select name="device" required><option value="">Choose</option><option>Android</option><option>iOS</option></select></div>
+        <div class="field"><label>Purchase message</label><select name="purchaseMessage"><option>Normal item purchase message</option><option>Auto-Chat message group</option></select></div>
+      </div>
+      <div style="margin-top:18px">
+        <h3>Volume discounts (optional)</h3>
+        <p class="hint">The buyer pays less per unit when buying at least the specified quantity.</p>
+        <div id="discount-rows"></div>
+        <button type="button" class="btn secondary" onclick="addDiscount()">＋ Add row</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Quantity, price and delivery</h2>
+      <div class="grid">
+        <div class="field"><label>Available quantity *</label><input name="quantity" type="number" min="1" required></div>
+        <div class="field"><label>Price (USD) *</label><input name="price" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label>Delivery time *</label><select name="delivery" required><option>20 min</option><option>1 hour</option><option>5 hours</option><option>12 hours</option><option>1 day</option><option>7 days</option></select></div>
+      </div>
+      <p class="hint">Item delivery is manual through the order chat. Check Eldorado's current seller fee before publishing.</p>
+    </div>
+    <div class="panel">
+      <h2>Photos *</h2>
+      <p>At least one photo is required. JPG, PNG or HEIC; up to 10 MB each and 20 per listing. First photo is the main photo.</p>
+      <input type="file" id="item-photos" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple>
+      <div class="photo-grid" id="item-photo-grid"></div>
+      <div class="hint" id="item-photo-count">No photos selected.</div>
+    </div>
+    <div class="row"><button class="btn" type="submit">Add to queue</button><button class="btn secondary" type="reset" onclick="clearPhotos('item')">Clear form</button></div>
+  </form>
+</section>
+
+<section class="page" id="ditto">
+  <div class="panel">
+    <h2>⧉ Copy a listing from Eldorado</h2>
+    <p>Paste the link of a Pokémon GO listing. The extension will read the listing page and help fill the matching Account or Item form.</p>
+    <div class="field">
+      <label>Eldorado listing URL</label>
+      <input id="ditto-url" type="url" placeholder="Paste the Eldorado listing link here">
+    </div>
+    <div class="row" style="margin-top:13px">
+      <button class="btn" onclick="fetchDitto()">Fetch listing details</button>
+      <button class="btn secondary" onclick="document.getElementById('ditto-url').value=''">Clear</button>
+    </div>
+    <div id="ditto-status" class="notice" style="margin-top:16px">Browser extension connection required. URL importing will be enabled when the extension is installed.</div>
+  </div>
+  <div class="panel">
+    <h2>What Ditto Copy is designed to import</h2>
+    <ul class="muted">
+      <li>Listing title and description</li>
+      <li>Account or item type and available details</li>
+      <li>Price, delivery and device details</li>
+      <li>Volume discounts, where available</li>
+      <li>Photos, where access and reuse are permitted</li>
+    </ul>
+    <div class="warning">Always review copied details, use photos you own or have permission to use, and check the listing complies with marketplace rules before adding it to your queue.</div>
   </div>
 </section>
 
-<section class="section" id="referral">
-  <div class="card">
-    <h2>Referral Program</h2><br>
-    <div class="field"><label>Your referral code</label><input value="oopsallweedle" readonly></div>
-    <div class="notice">Referral rewards and code ownership must be verified through the actual provider. This is a display placeholder, not a verified active referral account.</div><br>
-    <h3>Example Reward Schedule</h3>
-    <div class="activity"><span>3-day purchase</span><b>1 free day</b></div>
-    <div class="activity"><span>Weekly purchase</span><b>3 free days</b></div>
-    <div class="activity"><span>Monthly purchase</span><b>7 free days</b></div>
+<section class="page" id="queue">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2>Listing queue</h2>
+      <button class="btn secondary" onclick="clearQueue()">Clear queue</button>
+    </div>
+    <p>Account and item listings appear together in the order you add them.</p>
+    <div id="queue-list"></div>
   </div>
 </section>
 
-<section class="section" id="console">
-  <div class="card">
-    <div class="card-head"><h2>Activity Console</h2><button class="btn secondary" onclick="clearLogs()">Clear Logs</button></div>
-    <pre id="consoleOutput">[SYSTEM] PokeVerse Union frontend loaded.
-[INFO] Local preview mode.
-[INFO] No marketplace connection established.</pre>
+<section class="page" id="autochat">
+  <div class="panel">
+    <h2>Auto-Chat templates</h2>
+    <p>Prepare message templates for later connection to a supported messaging workflow.</p>
+    <div class="field"><label>Account purchase message</label><textarea id="chat-account" placeholder="Thanks for your purchase..."></textarea></div>
+    <div class="field" style="margin-top:14px"><label>Item purchase message</label><textarea id="chat-item" placeholder="Thanks for your order..."></textarea></div>
+    <div class="field" style="margin-top:14px"><label>Order delivered message</label><textarea id="chat-delivered" placeholder="Your order has been delivered..."></textarea></div>
+    <button class="btn" style="margin-top:14px" onclick="saveChats()">Save templates</button>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="panel">
+    <h2>General settings</h2>
+    <label class="row"><input style="width:auto" type="checkbox" id="setting-notifications"> Enable desktop notifications (browser permission required)</label>
+    <p class="hint">Marketplace credentials, session cookies, API keys and Discord webhook secrets must never be stored in this public website or committed to GitHub.</p>
+  </div>
+  <div class="panel">
+    <h2>Connection status</h2>
+    <p>Website: <span class="status">● Online locally</span></p>
+    <p>Browser extension: <span class="muted">Not connected</span></p>
+    <p>Eldorado: <span class="muted">Not connected</span></p>
+    <p>Backend: <span class="muted">Not configured</span></p>
+  </div>
+</section>
+
+<section class="page" id="console">
+  <div class="panel">
+    <h2>Activity console</h2>
+    <div id="logs" class="muted small">PokeVerse Union initialized.</div>
   </div>
 </section>
 </main>
 </div>
 
 <script>
-const pageNames={
- overview:"Overview",newlisting:"New Listing",listings:"Listings",
- boosting:"Boosting",stardustboost:"Stardust Boosting",
- stardust:"Stardust Currency",autochat:"Auto-Chat",discord:"Discord",
- settings:"General Settings",referral:"Referral",console:"Console"
-};
-let listings=JSON.parse(localStorage.getItem("pvu_listings")||"[]");
-let logs=JSON.parse(localStorage.getItem("pvu_logs")||"[]");
+const $=id=>document.getElementById(id);
+let queue=JSON.parse(localStorage.getItem('pv_queue')||'[]');
+let photos={account:[],item:[]};
 
 function log(message){
- logs.unshift(new Date().toLocaleString()+"  "+message);
- logs=logs.slice(0,100);
- localStorage.setItem("pvu_logs",JSON.stringify(logs));
- renderLogs();
+  const line=document.createElement('div');
+  line.textContent=new Date().toLocaleTimeString()+' — '+message;
+  $('logs').prepend(line);
 }
-function showPage(page){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- document.getElementById(page)?.classList.add("active");
- document.querySelector('[data-page="'+page+'"]')?.classList.add("active");
- document.getElementById("pageTitle").textContent=pageNames[page]||page;
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $(name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  const names={overview:'Overview',new:'New Listing',queue:'Listing Queue',ditto:'Ditto Copy',autochat:'Auto-Chat',settings:'Settings',console:'Console'};
+  $('page-title').textContent=names[name]||name;
+  if(name==='queue')renderQueue();
+  if(name==='overview')updateStats();
 }
-document.querySelectorAll(".nav").forEach(n=>{
- n.addEventListener("click",()=>showPage(n.dataset.page));
-});
-function newFor(category){
- document.getElementById("listingCategory").value=category;
- showPage("newlisting");
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function switchType(type){
+  $('account-form').classList.toggle('hidden',type!=='account');
+  $('item-form').classList.toggle('hidden',type!=='item');
+  $('account-tab').classList.toggle('active',type==='account');
+  $('item-tab').classList.toggle('active',type==='item');
 }
-document.getElementById("listingForm").addEventListener("submit",e=>{
- e.preventDefault();
- const item={
-  id:Date.now(),
-  title:document.getElementById("listingTitle").value.trim(),
-  category:document.getElementById("listingCategory").value,
-  price:document.getElementById("listingPrice").value,
-  delivery:document.getElementById("listingDelivery").value,
-  device:document.getElementById("listingDevice").value,
-  team:document.getElementById("listingTeam").value,
-  description:document.getElementById("listingDescription").value,
-  email:document.getElementById("listingEmail").value,
-  status:"Draft"
- };
- listings.unshift(item);
- localStorage.setItem("pvu_listings",JSON.stringify(listings));
- e.target.reset();
- log("Saved listing draft: "+item.title);
- renderListings();
- showPage("listings");
-});
-function renderListings(){
- const rows=document.getElementById("listingRows");
- document.getElementById("activeCount").textContent=listings.length;
- if(!listings.length){
- rows.innerHTML='<tr><td colspan="5" class="empty">No drafts created.</td></tr>';
- return;
- }
- rows.innerHTML=listings.map(x=>`<tr>
- <td>${escapeHTML(x.title)}</td><td>${escapeHTML(x.category)}</td>
- <td>₹${escapeHTML(x.price)}</td><td><span class="pill">Draft</span></td>
- <td><button class="btn danger" onclick="deleteListing(${x.id})">Delete</button></td>
- </tr>`).join("");
- document.getElementById("recentActivity").textContent=
- "Latest local draft: "+listings[0].title;
+function clearPhotos(type){
+  photos[type].forEach(p=>URL.revokeObjectURL(p.url));
+  photos[type]=[];
+  renderPhotos(type);
 }
-function deleteListing(id){
- listings=listings.filter(x=>x.id!==id);
- localStorage.setItem("pvu_listings",JSON.stringify(listings));
- log("Deleted local listing draft.");
- renderListings();
+function setupPhotoInput(type){
+  const input=$(type+'-photos');
+  input.addEventListener('change',()=>{
+    const files=[...input.files];
+    for(const file of files){
+      if(photos[type].length>=20){alert('Maximum 20 photos per listing.');break;}
+      if(file.size>10*1024*1024){alert(file.name+' is larger than 10 MB.');continue;}
+      if(!/^image\/(jpeg|png|heic|heif)$/i.test(file.type) && !/\.(jpe?g|png|heic)$/i.test(file.name)){
+        alert('Unsupported photo: '+file.name);continue;
+      }
+      photos[type].push({file,url:URL.createObjectURL(file)});
+    }
+    input.value='';
+    renderPhotos(type);
+  });
 }
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function renderPhotos(type){
+  const grid=$(type+'-photo-grid');
+  grid.innerHTML='';
+  photos[type].forEach((photo,index)=>{
+    const card=document.createElement('div');
+    card.className='photo';
+    const img=document.createElement('img');
+    img.src=photo.url;
+    img.alt='Selected listing photo '+(index+1);
+    card.appendChild(img);
+    if(index===0){
+      const tag=document.createElement('span');
+      tag.className='main-tag';tag.textContent='MAIN PHOTO';card.appendChild(tag);
+    }
+    const actions=document.createElement('div');actions.className='photo-actions';
+    const main=document.createElement('button');
+    main.textContent=index===0?'Main':'Make main';
+    main.disabled=index===0;
+    main.onclick=()=>{photos[type].splice(index,1);photos[type].unshift(photo);renderPhotos(type);};
+    const remove=document.createElement('button');
+    remove.textContent='Remove';
+    remove.onclick=()=>{URL.revokeObjectURL(photo.url);photos[type].splice(index,1);renderPhotos(type);};
+    actions.append(main,remove);card.appendChild(actions);grid.appendChild(card);
+  });
+  $(type+'-photo-count').textContent=photos[type].length+' / 20 photos selected';
+}
+setupPhotoInput('account');setupPhotoInput('item');
+
+function addDiscount(){
+  const row=document.createElement('div');
+  row.className='discount-row';
+  row.innerHTML='<input type="number" min="1" placeholder="Minimum quantity"><input type="number" min="0" step="0.01" placeholder="Price per unit (USD)"><button type="button" class="btn red" aria-label="Remove discount">×</button>';
+  row.querySelector('button').onclick=()=>row.remove();
+  $('discount-rows').appendChild(row);
+}
+function formData(form){
+  return Object.fromEntries(new FormData(form).entries());
+}
+function addListing(event,type){
+  event.preventDefault();
+  if(photos[type].length===0){alert('Please add at least one photo.');return;}
+  const form=$(type+'-form');
+  const data=formData(form);
+  const discounts=type==='item'?[...$('discount-rows').children].map(row=>[...row.querySelectorAll('input')].map(i=>i.value)):[];
+  const entry={
+    id:Date.now()+Math.random(),
+    type,
+    title:data.title,
+    price:data.price,
+    delivery:data.delivery,
+    quantity:data.quantity,
+    details:data,
+    discounts,
+    photoNames:photos[type].map(p=>p.file.name),
+    created:new Date().toISOString(),
+    status:'Draft queued'
+  };
+  queue.push(entry);
+  localStorage.setItem('pv_queue',JSON.stringify(queue));
+  clearPhotos(type);
+  form.reset();
+  if(type==='item')$('discount-rows').innerHTML='';
+  renderQueue();updateStats();log(type+' listing added to local queue: '+entry.title);
+  alert('Listing added to the local queue. Publishing is not connected yet.');
+  showPage('queue');
+}
+function renderQueue(){
+  const host=$('queue-list');host.innerHTML='';
+  if(!queue.length){host.innerHTML='<p class="muted">Your queue is empty. Add an account or item listing to get started.</p>';return;}
+  queue.forEach((entry,index)=>{
+    const item=document.createElement('div');item.className='queue-item';
+    const info=document.createElement('div');
+    const title=document.createElement('strong');title.textContent=(index+1)+'. '+entry.title;
+    const meta=document.createElement('div');meta.className='hint';
+    meta.textContent=entry.type.toUpperCase()+' · $'+entry.price+' · '+entry.delivery+' · '+(entry.photoNames?.length||0)+' photos · '+entry.status;
+    info.append(title,meta);
+    const remove=document.createElement('button');remove.className='btn red';remove.textContent='Remove';
+    remove.onclick=()=>{queue.splice(index,1);saveQueue();renderQueue();};
+    item.append(info,remove);host.appendChild(item);
+  });
+}
+function saveQueue(){localStorage.setItem('pv_queue',JSON.stringify(queue));updateStats();log('Queue updated.');}
+function clearQueue(){if(confirm('Clear all queued drafts?')){queue=[];saveQueue();renderQueue();}}
+function updateStats(){
+  $('stat-queue').textContent=queue.length;
+  $('stat-accounts').textContent=queue.filter(x=>x.type==='account').length;
+  $('stat-items').textContent=queue.filter(x=>x.type==='item').length;
+}
+function fetchDitto(){
+  const url=$('ditto-url').value.trim();
+  if(!url){alert('Paste an Eldorado listing URL first.');return;}
+  try{
+    const parsed=new URL(url);
+    if(!/eldorado\.gg$/i.test(parsed.hostname)&&!parsed.hostname.toLowerCase().endsWith('.eldorado.gg')){
+      alert('Please enter an Eldorado listing URL.');return;
+    }
+  }catch(e){alert('That URL does not look valid.');return;}
+  $('ditto-status').textContent='URL saved for the Ditto Copy workflow. Automatic page reading requires the browser extension, which has not been connected yet.';
+  log('Eldorado listing URL entered for Ditto Copy.');
 }
 function saveChats(){
- const data={};
- ["chatAccount","chatItem","chatDelivered","chatOffer"].forEach(id=>{
- data[id]=document.getElementById(id).value;
- });
- localStorage.setItem("pvu_chats",JSON.stringify(data));
- log("Saved Auto-Chat templates locally.");
- alert("Templates saved in this browser.");
+  localStorage.setItem('pv_chat_account',$('chat-account').value);
+  localStorage.setItem('pv_chat_item',$('chat-item').value);
+  localStorage.setItem('pv_chat_delivered',$('chat-delivered').value);
+  alert('Auto-Chat templates saved in this browser.');
+  log('Auto-Chat templates saved.');
 }
-function saveSettings(){
- const ids=["discordEnabled","saleNotify","messageNotify","accountDelivery",
- "itemDelivery","defaultDevice","defaultEmail","autoRenew","reactivate",
- "preservePaused","renewThreshold"];
- const data={};
- ids.forEach(id=>{
- const el=document.getElementById(id);
- data[id]=el.type==="checkbox"?el.checked:el.value;
- });
- localStorage.setItem("pvu_settings",JSON.stringify(data));
- log("Saved settings locally.");
- alert("Preferences saved in this browser.");
-}
-function renderLogs(){
- document.getElementById("consoleOutput").textContent=
- "[SYSTEM] Local preview mode.\n"+logs.join("\n");
-}
-function clearLogs(){
- logs=[];
- localStorage.setItem("pvu_logs","[]");
- renderLogs();
-}
-function loadSaved(){
- const chats=JSON.parse(localStorage.getItem("pvu_chats")||"{}");
- Object.entries(chats).forEach(([id,value])=>{
-  const el=document.getElementById(id);if(el)el.value=value;
- });
- const data=JSON.parse(localStorage.getItem("pvu_settings")||"{}");
- Object.entries(data).forEach(([id,value])=>{
-  const el=document.getElementById(id);if(!el)return;
-  if(el.type==="checkbox")el.checked=value;else el.value=value;
- });
-}
-renderListings();renderLogs();loadSaved();
+$('chat-account').value=localStorage.getItem('pv_chat_account')||'';
+$('chat-item').value=localStorage.getItem('pv_chat_item')||'';
+$('chat-delivered').value=localStorage.getItem('pv_chat_delivered')||'';
+updateStats();
+renderQueue();
 </script>
 </body>
 </html>
